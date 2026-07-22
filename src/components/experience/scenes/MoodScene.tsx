@@ -23,13 +23,13 @@ export function MoodScene({ onSelect }: { onSelect: (m: Mood) => void }) {
         transition={{ duration: 0.9, delay: 0.1 }}
         className="text-center font-serif text-4xl italic leading-tight text-ink sm:text-5xl md:text-6xl"
       >
-        How are you arriving today?
+        How are you feeling right now ?
       </motion.h1>
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.9, delay: 0.35 }}
-        className="mt-4 max-w-xl text-center text-base text-ink-soft"
+        className="mt-4 max-w-xl text-center text-base text-xl text-ink-soft"
       >
         There's no wrong answer. Choose whatever feels most honest — the archive will meet you there.
       </motion.p>

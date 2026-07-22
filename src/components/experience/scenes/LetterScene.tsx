@@ -3,18 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { InkButton } from "../ui";
 
 const LETTER = [
-  "Dear you,",
-  "",
-  "I owe you the truth without ornament: I was careless with something rare, and I have thought about it every day since.",
-  "",
-  "You never asked me to be perfect — only present. I confused the two, and I chose the harder-to-carry silence.",
-  "",
-  "So here is the small, unshowy thing: I'm sorry. Not for the version of the story that flatters me. For all of it.",
-  "",
-  "Whatever you need next — more space, more words, or none — I'll meet you there.",
-  "",
-  "Always,",
-  "— me",
+  "Dear Prachi ,",
+  "I am really glad that you stayed with me all this time and I want to thank you for that.I know I have hurted you a lot and I am really sorry for that. I behave like an immature many times. I am really sorry for that and promise to improve myself."
+  ,"Thankyou"
 ];
 
 export function LetterScene({ onRestart }: { onRestart: () => void }) {
@@ -31,7 +22,7 @@ export function LetterScene({ onRestart }: { onRestart: () => void }) {
       const dt = (t - lastRef.current) / 1000;
       lastRef.current = t;
       const cur = progress.get();
-      const target = hold ? Math.min(1, cur + dt / 6) : Math.max(0, cur - dt / 10);
+      const target = hold ? Math.min(1, cur + dt / 6) : cur;
       progress.set(target);
       setPct(target);
       rafRef.current = requestAnimationFrame(tick);

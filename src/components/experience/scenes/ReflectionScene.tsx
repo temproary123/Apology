@@ -4,9 +4,9 @@ import { InkButton } from "../ui";
 
 const LINES = [
   "Breathe.",
-  "Not everything owed is a debt.",
-  "Some of it is just love,",
-  "asking to be re-shelved.",
+  "Clam your mind.",
+  "Hurting you was not intentional.",
+  "I should have mailed you earlier.",
 ];
 
 export function ReflectionScene({ onDone }: { onDone: () => void }) {

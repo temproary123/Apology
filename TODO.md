@@ -1,0 +1,4 @@
+- [x] Update letter progress logic in `src/components/experience/scenes/LetterScene.tsx` so it never decreases once revealed.
+- [x] Keep completion (`done`) behavior and UI (Delivered stamp + restart actions) unchanged.
+- [x] Perform a quick sanity check for code consistency.
+- [x] Mark tasks complete after edit.

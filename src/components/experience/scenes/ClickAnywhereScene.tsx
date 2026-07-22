@@ -11,14 +11,14 @@ interface Note {
 }
 
 const LINES = [
-  "I've been rehearsing this.",
-  "I was wrong. Fully.",
+  "I've tried what I can.",
+  "I was wrong.",
   "I miss the small things — your laugh at bad jokes.",
   "I'm sorry for the version of me that hurt you.",
-  "This is not an excuse. It's a beginning.",
+  "This is not an excuse. I mean it!",
   "You mattered then. You matter now.",
   "I kept the receipts of every kindness you gave me.",
-  "I owe you softness. Not more noise.",
+  "I miss your childish version.",
 ];
 
 export function ClickAnywhereScene({ onDone }: { onDone: () => void }) {

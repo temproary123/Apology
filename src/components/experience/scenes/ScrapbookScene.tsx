@@ -1,48 +1,64 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { InkButton } from "../ui";
-
 interface Page {
   date: string;
   title: string;
   body: string;
   caption: string;
-  gradient: string;
-  motif: string;
+  image: string;
+  imageSize?: "cover" | "contain";
+  imagePosition?: string;
 }
 
 const PAGES: Page[] = [
   {
-    date: "Spring · Year One",
-    title: "The bus stop, in the rain",
-    body: "You said the umbrella was too small. I said we'd share anyway. We got equally wet and laughed the whole way home.",
-    caption: "We were terrible at planning.",
-    gradient: "linear-gradient(135deg, oklch(0.78 0.08 60), oklch(0.62 0.11 40))",
-    motif: "☂",
+    date: "2023",
+    title: "Our 1st photo together",
+    body: "We were thinking of not getting caught by anyone clicking photot otherwise we will be moked the whole day.",
+    caption: "We were so cautious that day.",
+    image: "/FirstPhoto.jpg",
   },
   {
-    date: "Summer · Kitchen light",
-    title: "The 2am pasta",
-    body: "You cooked. I sat on the counter. The tomato sauce burned a little and you called it 'flavor'. It was the best meal I've ever had.",
+    date: "2025",
+    title: "Ending of regular meetup",
+    body: "We all were dressed up in our best way and enjoyed the last day of our school. The day after which meetups are more plaaned than random",
     caption: "Nothing was ever burnt with you.",
-    gradient: "linear-gradient(135deg, oklch(0.82 0.09 80), oklch(0.7 0.12 50))",
-    motif: "✿",
+    image: "/Farewell.jpg",
   },
   {
-    date: "Autumn · Rooftop",
-    title: "The playlist we never named",
-    body: "Seventeen songs. No skips. You closed your eyes on the fifth one and I remember thinking: I don't want to look away.",
-    caption: "You hummed off-key. I loved it.",
-    gradient: "linear-gradient(135deg, oklch(0.74 0.1 45), oklch(0.55 0.14 30))",
-    motif: "♪",
+    date: "Coming soon · Memory five",
+    title: "The hidden stair photo",
+    body: "The one we took secretly in ending after the party.",
+    caption: "Remeber the ice-cream you have taken 😂",
+    image: "/Bday.jpg",
+    imageSize: "contain",
+    imagePosition: "center",
   },
   {
-    date: "Winter · Last light",
-    title: "The morning I got it wrong",
-    body: "I chose pride over you. I've replayed that morning enough times to memorize the wallpaper. I'm sorry. Fully.",
-    caption: "This is where I owe you.",
-    gradient: "linear-gradient(135deg, oklch(0.72 0.06 250), oklch(0.55 0.08 260))",
-    motif: "❄",
+    date: "Vibe Matching",
+    title: "The playlist we created together",
+    body: "Eighteen songs. No skips. Mixing the songs of our choices. Trying to match our vibe.",
+    caption: "The song ' Give me some sunshine ' ",
+    image: "/Playlist.png",
+    imageSize: "contain",
+    imagePosition: "center",
+  },
+  {
+    date: "13 September 2025",
+    title: "The unexpected meetup",
+    body: "We both have our exams next day , having no chance to meet but all of a sudden we got a chance. The ending was not good , we have to rush back!",
+    caption: "That day I was soo happy to see you.",
+    image: "/LongTime.jpeg",
+  },
+  {
+    date: "Memory six",
+    title: "Scribbling",
+    body: "At the end the scribblind day , many things were written on our T-shirts.",
+    caption: "Remember 'SPACE SHIP' ",
+    image: "/Scribble.jpg",
+    imageSize: "contain",
+    imagePosition: "center",
   },
 ];
 
@@ -67,7 +83,7 @@ export function ScrapbookScene({ onDone }: { onDone: () => void }) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col items-center justify-center px-6 py-24">
       <div className="mb-6 text-center">
-        <p className="text-[11px] uppercase tracking-[0.4em] text-ink-soft">Chapter II</p>
+        <p className="text-[15px] font-md uppercase tracking-[0.4em] text-ink-soft">Chapter II</p>
         <h2 className="mt-2 font-serif text-3xl italic text-ink sm:text-4xl">The scrapbook</h2>
       </div>
 
@@ -86,25 +102,14 @@ export function ScrapbookScene({ onDone }: { onDone: () => void }) {
               className="paper-surface absolute inset-0 grid grid-cols-1 gap-6 rounded-2xl p-6 md:grid-cols-[1.1fr_1fr] md:p-10"
             >
               <div className="relative overflow-hidden rounded-xl">
-                <div className="absolute inset-0" style={{ background: page.gradient }} />
                 <div
-                  aria-hidden
-                  className="absolute inset-0 opacity-40 mix-blend-overlay"
+                  className="absolute inset-0 bg-no-repeat"
                   style={{
-                    background:
-                      "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence baseFrequency='0.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
+                    backgroundImage: `url(${page.image})`,
+                    backgroundSize: page.imageSize ?? "cover",
+                    backgroundPosition: page.imagePosition ?? "center",
                   }}
                 />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.span
-                    initial={{ scale: 0.7, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 0.35, duration: 0.9 }}
-                    className="font-serif text-[8rem] text-white/85 drop-shadow-lg"
-                  >
-                    {page.motif}
-                  </motion.span>
-                </div>
                 <div className="absolute inset-x-4 bottom-4 rounded-md bg-paper/90 px-3 py-2 text-center">
                   <span className="font-hand handwritten text-lg">{page.caption}</span>
                 </div>

@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { InkButton } from "../ui";
 
-const PASSWORDS = ["forgive", "us", "always", "sorry"];
+const PASSWORDS = ["thankyou",'forgive','I am here for you', "sorry"];
 
 export function VerificationScene({ onDone }: { onDone: () => void }) {
   const [value, setValue] = useState("");
@@ -28,8 +28,8 @@ export function VerificationScene({ onDone }: { onDone: () => void }) {
       <div className="text-center">
         <p className="text-[11px] uppercase tracking-[0.4em] text-ink-soft">Chapter V</p>
         <h2 className="mt-2 font-serif text-3xl italic text-ink sm:text-4xl">Verification</h2>
-        <p className="mt-3 max-w-md text-ink-soft">
-          A single word — one you'd remember. It doesn't need to be right on the first try.
+        <p className="mt-3 max-w-md text-ink-soft text-[20px]">
+          <span className="font-bold mr-2 text-[20px]">Hint:-</span>A single word — I should have said to you earlier!
         </p>
       </div>
 
@@ -40,7 +40,7 @@ export function VerificationScene({ onDone }: { onDone: () => void }) {
         className="paper-surface relative mt-10 w-full rounded-2xl p-8"
       >
         <label className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-soft">
-          Passphrase
+          Password
         </label>
         <div className="mt-3 flex items-center gap-3 border-b border-ink/40 pb-3">
           <input

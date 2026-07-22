@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 import { InkButton } from "../ui";
 
 const DOCS = [
-  { id: "MEM-001", label: "the-bus-stop.rtf", size: "12KB" },
-  { id: "MEM-002", label: "kitchen-2am.jpg", size: "1.4MB" },
-  { id: "MEM-003", label: "rooftop-playlist.m3u", size: "3KB" },
-  { id: "MEM-004", label: "the-morning.txt", size: "8KB" },
-  { id: "MEM-005", label: "voice-note-01.wav", size: "820KB" },
-  { id: "MEM-006", label: "handwritten.pdf", size: "62KB" },
+  { id: "MEM-001", label: "Our 1st photo together", size: "12KB" },
+  { id: "MEM-002", label: "Ending of regular meetup", size: "1.4MB" },
+  { id: "MEM-003", label: "Hidden Stair.txt", size: "3KB" },
+  { id: "MEM-004", label: "The playlist.song", size: "8KB" },
+  { id: "MEM-005", label: "Unexpected meetup", size: "820KB" },
+  { id: "MEM-006", label: "Scribble and doodle", size: "62KB" },
 ];
 
 export function ProcessingScene({ onDone }: { onDone: () => void }) {

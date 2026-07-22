@@ -8,8 +8,7 @@ export interface MoodOption {
 }
 
 export const MOODS: MoodOption[] = [
-  { id: "heavy",   label: "Heavy-hearted", hint: "It still stings.",         glyph: "◐" },
-  { id: "curious", label: "Curious",        hint: "I'll hear you out.",       glyph: "✻" },
-  { id: "hopeful", label: "Hopeful",        hint: "Show me something good.",  glyph: "❉" },
-  { id: "guarded", label: "Guarded",        hint: "Prove it.",                glyph: "◇" },
+  { id: "heavy",   label: "Angry", hint: "I am sorry!",         glyph: "◐" },
+  { id: "curious", label: "Curious",        hint: "Continue to reveal",       glyph: "✻" },
+  { id: "hopeful", label: "Dissappointed",        hint: "Maybe you like this!",  glyph: "❉" },
 ];
